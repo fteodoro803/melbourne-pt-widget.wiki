@@ -1,4 +1,5 @@
-## Nullable Fields
+<details>
+  <summary>Nullable Fields: Updateable vs Overwrite</summary>
 
 In the database, nullable fields in tables should be marked either **updateable** or **overwrite**. This distinction controls how new data is applied when a row already exists.
 
@@ -45,3 +46,5 @@ In the database, nullable fields in tables should be marked either **updateable*
 - Ensures that **optional or partial feeds** do not accidentally erase correct information.
 - Maintains **accuracy and trustworthiness** for users of the transport app.
 - Separates **static info** (vehicle features) from **dynamic info** (real-time departures).
+
+</details>
