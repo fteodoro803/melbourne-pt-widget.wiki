@@ -1,4 +1,4 @@
-* Nullable Fields: Updateable vs Overwrite
+## Nullable Fields: Updateable vs Overwrite
 
 In the database, nullable fields in tables should be marked either **updateable** or **overwrite**. This distinction controls how new data is applied when a row already exists.
 
@@ -8,7 +8,7 @@ In the database, nullable fields in tables should be marked either **updateable*
 
 ---
 
-## 1. Updateable Fields
+### 1. Updateable Fields
 - **Definition:** Fields that should only be updated if the new data is **non-null**.  
 - **Behavior:** If the new value is `null` or absent, the old value remains unchanged.  
 - **Use case:** Fields where missing data does not mean the previous value is invalid, such as vehicle features or optional attributes.
@@ -22,7 +22,7 @@ In the database, nullable fields in tables should be marked either **updateable*
 
 ---
 
-## 2. Overwrite Fields
+### 2. Overwrite Fields
 - **Definition:** Fields that always reflect the **latest truth**. Even if the new value is `null`, the old value is replaced.  
 - **Behavior:** On update, Drift will write the new value to the database, including `NULL` if necessary.  
 - **Use case:** Fields that represent real-time status, schedules, or information that can change frequently.
