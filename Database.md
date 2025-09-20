@@ -4,17 +4,17 @@ In the database, nullable fields in tables should be marked either **updateable*
 
 ---
 
-> ## 1. Updateable Fields
-> - **Definition:** Fields that should only be updated if the new data is **non-null**.  
-> - **Behavior:** If the new value is `null` or absent, the old value remains unchanged.  
-> - **Use case:** Fields where missing data does not mean the previous value is invalid, such as vehicle features or optional attributes.
+## 1. Updateable Fields
+- **Definition:** Fields that should only be updated if the new data is **non-null**.  
+- **Behavior:** If the new value is `null` or absent, the old value remains unchanged.  
+- **Use case:** Fields where missing data does not mean the previous value is invalid, such as vehicle features or optional attributes.
 
-> **Example:**
+**Example:**
 
-> | Field | Old Value | New Value | Result |
-> |-------|-----------|-----------|--------|
-> | hasLowFloor | true | null | true (unchanged) |
-> | hasAirConditioning | false | true | true (changed) |
+| Field | Old Value | New Value | Result |
+|-------|-----------|-----------|--------|
+| hasLowFloor | true | null | true (unchanged) |
+| hasAirConditioning | false | true | true (changed) |
 
 ---
 
