@@ -33,3 +33,31 @@ In the database, nullable fields in tables should be marked either **updatable**
 |-------|-----------|-----------|--------|
 | estimatedDepartureUtc | 12:30 | null | null (changed) |
 | scheduledDepartureUtc | 12:35 | 12:40 | 12:40 (changed) |
+
+---
+
+### Sample
+## Simple Implementation Example
+
+Here’s a minimal example for a `DeparturesTableCompanion`:
+
+```dart
+DeparturesTableCompanion createDepartureCompanion({
+  required String runRef,
+  required int stopId,
+  DateTime? estimatedDepartureUTC,
+  bool? hasLowFloor,
+}) {
+  return DeparturesTableCompanion(
+    runRef: drift.Value(runRef),
+    stopId: drift.Value(stopId),
+
+    // Overwrite field: always write the latest value (can be null)
+    estimatedDepartureUtc: drift.Value(estimatedDepartureUTC),
+
+    // Updateable field: only update if new data exists
+    hasLowFloor: hasLowFloor != null
+        ? drift.Value(hasLowFloor)
+        : drift.Value.absent(),
+  );
+}
