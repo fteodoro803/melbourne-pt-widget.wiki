@@ -37,8 +37,6 @@ In the database, nullable fields in tables should be marked either **updatable**
 ---
 
 ### Sample
-## Simple Implementation Example
-
 Here’s a minimal example for a `DeparturesTableCompanion`:
 
 ```dart
