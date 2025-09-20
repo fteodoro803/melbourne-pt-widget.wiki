@@ -1,4 +1,4 @@
-Nullable Fields: Updateable vs Overwrite
+* Nullable Fields: Updateable vs Overwrite
 
 In the database, nullable fields in tables should be marked either **updateable** or **overwrite**. This distinction controls how new data is applied when a row already exists.
 
