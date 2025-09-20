@@ -2,6 +2,10 @@ Nullable Fields: Updateable vs Overwrite
 
 In the database, nullable fields in tables should be marked either **updateable** or **overwrite**. This distinction controls how new data is applied when a row already exists.
 
+- Ensures that **optional or partial feeds** do not accidentally erase correct information.
+- Maintains **accuracy and trustworthiness** for users of the transport app.
+- Separates **static info** (vehicle features) from **dynamic info** (real-time departures).
+
 ---
 
 ## 1. Updateable Fields
@@ -29,19 +33,3 @@ In the database, nullable fields in tables should be marked either **updateable*
 |-------|-----------|-----------|--------|
 | estimatedDepartureUtc | 12:30 | null | null (changed) |
 | scheduledDepartureUtc | 12:35 | 12:40 | 12:40 (changed) |
-
----
-
-## 3. Summary Table
-
-| Property Type | Meaning | Behavior on null | Example Fields |
-|---------------|---------|-----------------|----------------|
-| **Updateable** | Only update if new value is provided | Old value remains | hasLowFloor, hasAirConditioning |
-| **Overwrite** | Always overwrite with new value | Null replaces old value | scheduledDepartureUtc, estimatedDepartureUtc |
-
----
-
-## 4. Why This Matters
-- Ensures that **optional or partial feeds** do not accidentally erase correct information.
-- Maintains **accuracy and trustworthiness** for users of the transport app.
-- Separates **static info** (vehicle features) from **dynamic info** (real-time departures).
