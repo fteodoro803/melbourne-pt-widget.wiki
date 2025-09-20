@@ -1,6 +1,6 @@
 ## Nullable Fields
 
-In the database, nullable fields in tables should be marked either **updateable** or **overwrite**. This distinction controls how new data is applied when a row already exists.
+In the database, nullable fields in tables should be marked either **updatable** or **overwrite**. This distinction controls how new data is applied when a row already exists.
 
 - Ensures that **optional or partial feeds** do not accidentally erase correct information.
 - Maintains **accuracy and trustworthiness** for users of the transport app.
@@ -8,7 +8,7 @@ In the database, nullable fields in tables should be marked either **updateable*
 
 ---
 
-### 1. Updateable Fields
+### 1. Updatable Fields
 - **Definition:** Fields that should only be updated if the new data is **non-null**.  
 - **Behavior:** If the new value is `null` or absent, the old value remains unchanged.  
 - **Use case:** Fields where missing data does not mean the previous value is invalid, such as vehicle features or optional attributes.
