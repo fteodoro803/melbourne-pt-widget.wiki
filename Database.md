@@ -43,8 +43,8 @@ Here’s a minimal example for a `DeparturesTableCompanion`:
 DeparturesTableCompanion createDepartureCompanion({
   required String runRef,
   required int stopId,
-  DateTime? estimatedDepartureUTC,
-  bool? hasLowFloor,
+  DateTime? estimatedDepartureUTC,    // overwrite
+  bool? hasLowFloor,                  // updatable
 }) {
   return DeparturesTableCompanion(
     runRef: drift.Value(runRef),
