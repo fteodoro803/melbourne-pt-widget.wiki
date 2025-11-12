@@ -1,0 +1,1 @@
+* MongoDB much more convenient than SQLite with regards to starting and accessing data, but mass inserts seem much faster in SQLite so far
